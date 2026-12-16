@@ -1,81 +1,83 @@
-const tasks = [];
-
-const favorites = [
-	{ name: "醤油", listId: "seasoning-list" },
-	{ name: "味噌", listId: "seasoning-list" },
-	{ name: "玉ねぎ", listId: "vegetable-list" },
-	{ name: "食器用洗剤", listId: "daily-list" },
-];
-
-const itemForm = document.getElementById("item-form");
 const itemInput = document.getElementById("item-input");
+const addButton = document.getElementById("add-button");
 const itemList = document.getElementById("item-list");
 const cartCount = document.getElementById("cart-count");
 const remainingCount = document.getElementById("remaining-count");
 const remainingList = document.getElementById("remaining-list");
+const tasks = [];
+let addedItemsList;
 let nextTaskId = 1;
 
+function updateTaskAppearance(task) {
+	task.label.style.textDecoration = task.checkbox.checked ? "line-through" : "none";
+	task.label.style.color = task.checkbox.checked ? "#777" : "";
+}
+
 function updateCounts() {
-	const remaining = tasks.filter((task) => !task.checked);
-	cartCount.textContent = String(tasks.length - remaining.length);
-	remainingCount.textContent = String(remaining.length);
+	const remaining = tasks.filter((task) => !task.checkbox.checked);
+	const checkedCount = tasks.length - remaining.length;
+	cartCount.textContent = `カゴに${checkedCount}/${tasks.length}品`;
+	remainingCount.textContent = `あと${remaining.length}品`;
 	remainingList.replaceChildren(
 		...remaining.map((task) => {
 			const entry = document.createElement("li");
-			entry.textContent = task.name;
+			entry.textContent = task.label.textContent;
 			return entry;
 		}),
 	);
 }
 
-function addTask(name, checkboxId) {
-	const task = { name, checkboxId: checkboxId ?? `check-task-${nextTaskId++}`, checked: false };
+function registerTask(checkbox, label) {
+	const task = { checkbox, label };
 	tasks.push(task);
+	updateTaskAppearance(task);
+	checkbox.addEventListener("change", () => {
+		updateTaskAppearance(task);
+		updateCounts();
+	});
+}
 
-	const row = document.createElement("li");
-	row.className = "shopping-item";
+itemList.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
+	const label = itemList.querySelector(`label[for="${checkbox.id}"]`);
+	if (label) registerTask(checkbox, label);
+});
+
+function addItem(name) {
+	if (!addedItemsList) {
+		const section = document.createElement("section");
+		const heading = document.createElement("h3");
+		heading.textContent = "追加商品";
+		addedItemsList = document.createElement("ul");
+		section.append(heading, addedItemsList);
+		itemList.append(section);
+	}
 
 	const checkbox = document.createElement("input");
 	checkbox.type = "checkbox";
-	checkbox.id = task.checkboxId;
-	checkbox.checked = task.checked;
-	checkbox.addEventListener("change", () => {
-		task.checked = checkbox.checked;
-		row.classList.toggle("is-complete", task.checked);
-		updateCounts();
-	});
+	checkbox.id = `check-added-${nextTaskId++}`;
 
 	const label = document.createElement("label");
-	label.className = "item-name";
-	label.htmlFor = task.checkboxId;
-	label.textContent = task.name;
+	label.htmlFor = checkbox.id;
+	label.textContent = name;
 
+	const row = document.createElement("li");
 	row.append(checkbox, label);
-	itemList.append(row);
+	addedItemsList.append(row);
+	registerTask(checkbox, label);
 	updateCounts();
 }
 
-favorites.forEach((favorite) => {
-	const button = document.createElement("button");
-	button.type = "button";
-	button.textContent = `＋ ${favorite.name}`;
-	button.addEventListener("click", () => addTask(favorite.name));
-	document.getElementById(favorite.listId).append(button);
-});
-
-[
-	["醤油", "check-soy-sauce"],
-	["味噌", "check-miso"],
-	["玉ねぎ", "check-onion"],
-	["食器用洗剤", "check-detergent"],
-].forEach(([name, checkboxId]) => addTask(name, checkboxId));
-
-itemForm.addEventListener("submit", (event) => {
-	event.preventDefault();
+addButton.addEventListener("click", () => {
 	const name = itemInput.value.trim();
 	if (!name) return;
 
-	addTask(name);
+	addItem(name);
 	itemInput.value = "";
 	itemInput.focus();
 });
+
+document.querySelectorAll("#favorite-list button").forEach((button) => {
+	button.addEventListener("click", () => addItem(button.textContent.trim()));
+});
+
+updateCounts();
