@@ -7,7 +7,60 @@
 	<link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<h1>あとカゴ</h1>
+	<header>
+		<h1 id="shopping-title">今日の買い物</h1>
+		<p id="cart-count">カゴに3/4品</p>
+	</header>
+
+	<main>
+		<section>
+			<h2>定番から追加</h2>
+			<ul id="favorite-list">
+				<li><button type="button">醤油</button></li>
+				<li><button type="button">卵</button></li>
+				<li><button type="button">牛乳</button></li>
+			</ul>
+		</section>
+
+		<section>
+			<h2>商品追加</h2>
+			<label for="item-input">商品名</label>
+			<input id="item-input" type="text">
+			<button id="add-button" type="button">追加</button>
+		</section>
+
+		<section>
+			<h2>買い物リスト</h2>
+			<div id="item-list">
+				<section>
+					<h3>調味料</h3>
+					<ul id="seasoning-list">
+						<li><input id="check-soy-sauce" type="checkbox"><label for="check-soy-sauce">醤油</label></li>
+						<li><input id="check-miso" type="checkbox" checked><label for="check-miso">味噌</label></li>
+					</ul>
+				</section>
+				<section>
+					<h3>野菜</h3>
+					<ul id="vegetable-list">
+						<li><input id="check-onion" type="checkbox" checked><label for="check-onion">玉ねぎ</label></li>
+					</ul>
+				</section>
+				<section>
+					<h3>日用品</h3>
+					<ul id="daily-list">
+						<li><input id="check-detergent" type="checkbox" checked><label for="check-detergent">食器用洗剤</label></li>
+					</ul>
+				</section>
+			</div>
+		</section>
+
+		<section>
+			<h2 id="remaining-count">あと1品</h2>
+			<ul id="remaining-list">
+				<li>醤油</li>
+			</ul>
+		</section>
+	</main>
 	<script src="app.js"></script>
 </body>
 </html>
