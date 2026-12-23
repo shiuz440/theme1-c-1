@@ -1,8 +1,35 @@
+[hidden] {
+	display: none !important;
+}
+
 body {
+	margin: 0;
+	padding-bottom: 84px;
 	font-family: "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
 	text-align: center;
 	color: #4C301B;
 	background-color: #F2F2F2;
+}
+
+header {
+	padding: 8px 12px;
+}
+
+header h1 {
+	margin: 8px 0;
+}
+
+header p {
+	margin: 4px 0;
+}
+
+#cart-count {
+	display: inline-block;
+	margin: 4px 0;
+	padding: 4px 14px;
+	border-radius: 999px;
+	background: #4C301B;
+	color: #FFF;
 }
 
 ul {
@@ -28,11 +55,9 @@ ul {
 
 #item-list > section {
 	box-sizing: border-box;
-	width: fit-content;
-	min-width: 12em;
-	max-width: 100%;
+	width: min(100%, 22em);
 	margin: 0;
-	padding: 8px 16px;
+	padding: 12px 16px;
 	border: 1px solid #888;
 	border-radius: 8px;
 }
@@ -47,6 +72,118 @@ ul {
 
 #item-list > section:nth-child(3) {
 	background-color: #DDE6ED;
+}
+
+#item-list > section:nth-child(4) {
+	background-color: #EFE4FA;
+}
+
+#category-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 4px;
+	max-width: 24em;
+	margin: 8px auto 0;
+	padding: 0 8px;
+	border-bottom: 2px solid #4C301B;
+}
+
+#category-tabs button {
+	appearance: none;
+	box-sizing: border-box;
+	min-height: 40px;
+	padding: 6px 10px;
+	border: 2px solid #888;
+	border-bottom: none;
+	border-radius: 10px 10px 0 0;
+	background: #FFF;
+	color: inherit;
+	font: inherit;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+#category-tabs [data-category-tab="all"][aria-selected="true"] {
+	border-color: #4C301B;
+	background: #4C301B;
+	color: #FFF;
+}
+
+#category-tabs [data-category-tab="seasoning"] {
+	border-color: #C97A6E;
+}
+
+#category-tabs [data-category-tab="seasoning"][aria-selected="true"] {
+	background: #FFDFDA;
+	font-weight: bold;
+}
+
+#category-tabs [data-category-tab="vegetable"] {
+	border-color: #5E9C76;
+}
+
+#category-tabs [data-category-tab="vegetable"][aria-selected="true"] {
+	background: #DDEDE3;
+	font-weight: bold;
+}
+
+#category-tabs [data-category-tab="daily"] {
+	border-color: #5D87A8;
+}
+
+#category-tabs [data-category-tab="daily"][aria-selected="true"] {
+	background: #DDE6ED;
+	font-weight: bold;
+}
+
+#category-tabs [data-category-tab="other"] {
+	border-color: #8B6FB3;
+}
+
+#category-tabs [data-category-tab="other"][aria-selected="true"] {
+	background: #EFE4FA;
+	font-weight: bold;
+}
+
+#view-nav {
+	position: fixed;
+	 z-index: 100;
+	 right: 0;
+	 bottom: 0;
+	 left: 0;
+	 display: flex;
+	 justify-content: space-around;
+	 gap: 4px;
+	 box-sizing: border-box;
+	 padding: 8px;
+	 background-color: #4C301B;
+	 box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15);
+}
+
+#view-nav button {
+	appearance: none;
+	flex: 1;
+	min-height: 48px;
+	border: none;
+	border-radius: 8px;
+	background: transparent;
+	color: #F2E8DF;
+	font: inherit;
+	font-size: 14px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+#view-nav button[aria-pressed="true"] {
+	background: #FFF8F0;
+	color: #4C301B;
+}
+
+#action-feedback {
+	min-height: 1.4em;
+	color: #2E6B47;
+	font-weight: bold;
 }
 
 button,
