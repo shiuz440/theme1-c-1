@@ -51,13 +51,21 @@ ul {
 
 button,
 input[type="text"] {
+	appearance: none;
 	box-sizing: border-box;
 	min-height: 48px;
+	border: 1px solid #8B6B56;
+	background-color: #FFFFFF;
+	color: inherit;
 	font: inherit;
 	font-size: 16px;
 }
 
 button {
+	appearance: auto;
+	border: revert;
+	background-color: revert;
+	color: revert;
 	padding: 10px 16px;
 	touch-action: manipulation;
 }
@@ -65,6 +73,19 @@ button {
 input[type="text"] {
 	padding: 10px 12px;
 	text-align: center;
+}
+
+#item-list button,
+#favorite-list button,
+#item-list input[type="text"] {
+	min-height: 40px;
+	padding: 8px 12px;
+	border-radius: 8px;
+}
+
+#item-list input[type="text"] {
+	width: 12em;
+	max-width: 100%;
 }
 
 input[type="checkbox"] {
