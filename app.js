@@ -67,14 +67,16 @@ function addItem(name, targetList) {
 	updateCounts();
 }
 
-addButton.addEventListener("click", () => {
-	const name = itemInput.value.trim();
-	if (!name) return;
+if (addButton && itemInput) {
+	addButton.addEventListener("click", () => {
+		const name = itemInput.value.trim();
+		if (!name) return;
 
-	addItem(name);
-	itemInput.value = "";
-	itemInput.focus();
-});
+		addItem(name);
+		itemInput.value = "";
+		itemInput.focus();
+	});
+}
 
 document.querySelectorAll("#favorite-list button").forEach((button) => {
 	button.addEventListener("click", () => addItem(button.textContent.trim()));
