@@ -16,10 +16,22 @@
 		<section>
 			<h2>よく買うものからリストに追加</h2>
 			<p>ボタンを押すとリストに追加されます</p>
+			<form id="favorite-form">
+				<label for="favorite-name-input">商品名</label>
+				<input id="favorite-name-input" type="text" required>
+				<label for="favorite-category-select">分類</label>
+				<select id="favorite-category-select">
+					<option value="seasoning">調味料</option>
+					<option value="vegetable">野菜</option>
+					<option value="daily">日用品</option>
+					<option value="other">その他</option>
+				</select>
+				<button type="submit">追加</button>
+			</form>
 			<ul id="favorite-list">
-				<li><button type="button">醤油</button></li>
-				<li><button type="button">卵</button></li>
-				<li><button type="button">牛乳</button></li>
+				<li><button type="button" data-category="seasoning">醤油</button></li>
+				<li><button type="button" data-category="other">卵</button></li>
+				<li><button type="button" data-category="other">牛乳</button></li>
 			</ul>
 		</section>
 
@@ -30,8 +42,7 @@
 				<section>
 					<h3>調味料</h3>
 					<ul id="seasoning-list">
-						<li><input id="check-soy-sauce" type="checkbox"><label for="check-soy-sauce">醤油</label></li>
-						<li><input id="check-miso" type="checkbox" checked><label for="check-miso">味噌</label></li>
+					
 					</ul>
 					<label for="seasoning-input">調味料</label>
 					<input id="seasoning-input" type="text" placeholder="調味料を追加">
@@ -40,7 +51,7 @@
 				<section>
 					<h3>野菜</h3>
 					<ul id="vegetable-list">
-						<li><input id="check-onion" type="checkbox" checked><label for="check-onion">玉ねぎ</label></li>
+						
 					</ul>
 					<label for="vegetable-input">野菜</label>
 					<input id="vegetable-input" type="text" placeholder="野菜を追加">
@@ -49,7 +60,7 @@
 				<section>
 					<h3>日用品</h3>
 					<ul id="daily-list">
-						<li><input id="check-detergent" type="checkbox" checked><label for="check-detergent">食器用洗剤</label></li>
+					
 					</ul>
 					<label for="daily-input">日用品</label>
 					<input id="daily-input" type="text" placeholder="日用品を追加">

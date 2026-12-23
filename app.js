@@ -1,10 +1,20 @@
 const itemInput = document.getElementById("item-input");
 const addButton = document.getElementById("add-button");
 const itemList = document.getElementById("item-list");
+const favoriteList = document.getElementById("favorite-list");
+const favoriteForm = document.getElementById("favorite-form");
+const favoriteNameInput = document.getElementById("favorite-name-input");
+const favoriteCategorySelect = document.getElementById("favorite-category-select");
 const cartCount = document.getElementById("cart-count");
 const remainingCount = document.getElementById("remaining-count");
 const remainingList = document.getElementById("remaining-list");
 const tasks = [];
+const categoryLists = {
+	seasoning: document.getElementById("seasoning-list"),
+	vegetable: document.getElementById("vegetable-list"),
+	daily: document.getElementById("daily-list"),
+	other: null,
+};
 let addedItemsList;
 let nextTaskId = 1;
 
@@ -80,8 +90,32 @@ if (addButton && itemInput) {
 	});
 }
 
-document.querySelectorAll("#favorite-list button").forEach((button) => {
-	button.addEventListener("click", () => addItem(button.textContent.trim()));
+function registerFavoriteButton(button) {
+	button.addEventListener("click", () => {
+		const category = button.dataset.category || "other";
+		addItem(button.textContent.trim(), categoryLists[category]);
+	});
+}
+
+favoriteList.querySelectorAll("button").forEach(registerFavoriteButton);
+
+favoriteForm.addEventListener("submit", (event) => {
+	event.preventDefault();
+	const name = favoriteNameInput.value.trim();
+	if (!name) return;
+
+	const category = favoriteCategorySelect.value;
+	const button = document.createElement("button");
+	button.type = "button";
+	button.dataset.category = category;
+	button.textContent = name;
+	const entry = document.createElement("li");
+	entry.append(button);
+	favoriteList.append(entry);
+	registerFavoriteButton(button);
+	addItem(name, categoryLists[category]);
+	favoriteForm.reset();
+	favoriteNameInput.focus();
 });
 
 [
