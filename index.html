@@ -10,15 +10,73 @@
 	<header>
 		<h1 id="shopping-title">アプリ あとカゴ</h1>
 		<p>スーパーでの買い忘れを防ぐ買い物リスト</p>
+		<p id="cart-count">カゴに 0/0品</p>
+		<p id="action-feedback" role="status" aria-live="polite"></p>
 	</header>
 
 	<main>
-		<section>
-			<h2>よく買うものからリストに追加</h2>
-			<p>ボタンを押すとリストに追加されます</p>
+		<section id="list-view">
+			<h2>買い物リスト</h2>
+			<p>カゴに入れた商品を押すとチェック（取り消し線）がつきます</p>
+			<div id="category-tabs" role="tablist" aria-label="売り場">
+				<button type="button" data-category-tab="all" aria-selected="true">すべて</button>
+				<button type="button" data-category-tab="seasoning" aria-selected="false">調味料</button>
+				<button type="button" data-category-tab="vegetable" aria-selected="false">野菜</button>
+				<button type="button" data-category-tab="daily" aria-selected="false">日用品</button>
+				<button type="button" data-category-tab="other" aria-selected="false">その他</button>
+			</div>
+			<p id="list-empty" class="empty-hint">まだ商品がありません（下の欄や『よく買うもの』から追加できます）</p>
+			<div id="item-list">
+				<section data-category="seasoning">
+					<h3>調味料</h3>
+					<ul id="seasoning-list"></ul>
+					<p class="empty-hint category-empty">まだ商品がありません（下の欄や『よく買うもの』から追加できます）</p>
+					<div class="add-row">
+						<label class="visually-hidden" for="seasoning-input">調味料</label>
+						<input id="seasoning-input" type="text" placeholder="調味料を追加" enterkeyhint="done">
+						<button id="seasoning-add-button" type="button">追加</button>
+					</div>
+				</section>
+				<section data-category="vegetable">
+					<h3>野菜</h3>
+					<ul id="vegetable-list"></ul>
+					<p class="empty-hint category-empty">まだ商品がありません（下の欄や『よく買うもの』から追加できます）</p>
+					<div class="add-row">
+						<label class="visually-hidden" for="vegetable-input">野菜</label>
+						<input id="vegetable-input" type="text" placeholder="野菜を追加" enterkeyhint="done">
+						<button id="vegetable-add-button" type="button">追加</button>
+					</div>
+				</section>
+				<section data-category="daily">
+					<h3>日用品</h3>
+					<ul id="daily-list"></ul>
+					<p class="empty-hint category-empty">まだ商品がありません（下の欄や『よく買うもの』から追加できます）</p>
+					<div class="add-row">
+						<label class="visually-hidden" for="daily-input">日用品</label>
+						<input id="daily-input" type="text" placeholder="日用品を追加" enterkeyhint="done">
+						<button id="daily-add-button" type="button">追加</button>
+					</div>
+				</section>
+				<section data-category="other">
+					<h3>その他（卵・乳製品など）</h3>
+					<ul id="other-list"></ul>
+					<p class="empty-hint category-empty">まだ商品がありません（下の欄や『よく買うもの』から追加できます）</p>
+					<div class="add-row">
+						<label class="visually-hidden" for="other-input">その他</label>
+						<input id="other-input" type="text" placeholder="その他を追加" enterkeyhint="done">
+						<button id="other-add-button" type="button">追加</button>
+					</div>
+				</section>
+			</div>
+			<button id="clear-checked-button" type="button">チェック済み（購入済み）をまとめて消す</button>
+		</section>
+
+		<section id="favorite-view" hidden>
+			<h2>よく買うもの</h2>
+			<p>定番を登録しておき、店ではワンタップで買い物リストへ追加できます</p>
 			<form id="favorite-form">
 				<label for="favorite-name-input">商品名</label>
-				<input id="favorite-name-input" type="text" required>
+				<input id="favorite-name-input" type="text" required placeholder="例：醤油" enterkeyhint="done">
 				<label for="favorite-category-select">分類</label>
 				<select id="favorite-category-select">
 					<option value="seasoning">調味料</option>
@@ -26,57 +84,25 @@
 					<option value="daily">日用品</option>
 					<option value="other">その他</option>
 				</select>
-				<button type="submit">追加</button>
+				<button type="submit">定番に登録</button>
 			</form>
-			<ul id="favorite-list">
-				<li><button type="button" data-category="seasoning">醤油</button></li>
-				<li><button type="button" data-category="other">卵</button></li>
-				<li><button type="button" data-category="other">牛乳</button></li>
-			</ul>
+			<p id="favorite-empty" class="empty-hint">よく買うものがまだ登録されていません</p>
+			<ul id="favorite-list"></ul>
 		</section>
 
-		<section>
-			<h2>買い物リスト</h2>
-			<p>カゴに入れた商品を押すとチェック（取り消し線）がつきます</p>
-			<div id="item-list">
-				<section>
-					<h3>調味料</h3>
-					<ul id="seasoning-list">
-					
-					</ul>
-					<label for="seasoning-input">調味料</label>
-					<input id="seasoning-input" type="text" placeholder="調味料を追加">
-					<button id="seasoning-add-button" type="button">追加</button>
-				</section>
-				<section>
-					<h3>野菜</h3>
-					<ul id="vegetable-list">
-						
-					</ul>
-					<label for="vegetable-input">野菜</label>
-					<input id="vegetable-input" type="text" placeholder="野菜を追加">
-					<button id="vegetable-add-button" type="button">追加</button>
-				</section>
-				<section>
-					<h3>日用品</h3>
-					<ul id="daily-list">
-					
-					</ul>
-					<label for="daily-input">日用品</label>
-					<input id="daily-input" type="text" placeholder="日用品を追加">
-					<button id="daily-add-button" type="button">追加</button>
-				</section>
-			</div>
-		</section>
-
-		<section>
+		<section id="remaining-view" hidden>
 			<p>まだカゴに入れていない商品（買い忘れ確認）</p>
-			<h2 id="remaining-count">あと1品</h2>
-			<ul id="remaining-list">
-				<li>醤油</li>
-			</ul>
+			<h2 id="remaining-count">あと0品</h2>
+			<p id="remaining-empty" class="empty-hint">買い忘れはありません（すべて購入済み、または未登録です）</p>
+			<ul id="remaining-list"></ul>
 		</section>
 	</main>
+
+	<nav id="view-nav" aria-label="画面切り替え">
+		<button type="button" data-view-target="list-view" aria-pressed="true">買い物リスト</button>
+		<button type="button" data-view-target="favorite-view" aria-pressed="false">よく買うもの</button>
+		<button type="button" data-view-target="remaining-view" aria-pressed="false" id="remaining-nav-button">買い忘れ（あと0品）</button>
+	</nav>
 	<script src="app.js"></script>
 </body>
 </html>
