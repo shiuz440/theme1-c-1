@@ -1,12 +1,23 @@
 body {
 	font-family: "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
 	text-align: center;
+	color: #4C301B;
+	background-color: #F2F2F2;
 }
 
 ul {
 	padding-left: 0;
 	list-style-position: inside;
 	list-style: none;
+}
+
+main {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: start;
+	gap: 16px;
+	max-width: 960px;
+	margin: 0 auto;
 }
 
 #favorite-list {
@@ -16,19 +27,27 @@ ul {
 	gap: 8px;
 }
 
+#item-list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 8px;
+}
+
 #item-list > section {
 	box-sizing: border-box;
 	width: fit-content;
 	min-width: 12em;
 	max-width: 100%;
-	margin: 12px auto;
+	margin: 0;
 	padding: 8px 16px;
 	border: 1px solid #888;
 	border-radius: 8px;
 }
 
 #item-list > section:nth-child(1) {
-	background-color: #EDE1DD;
+	background-color: #FFDFDA;
 }
 
 #item-list > section:nth-child(2) {
@@ -37,6 +56,13 @@ ul {
 
 #item-list > section:nth-child(3) {
 	background-color: #DDE6ED;
+}
+
+main > section:nth-child(3) {
+	padding: 12px;
+	border: 2px solid #4C301B;
+	border-radius: 8px;
+	background-color: #FFFAF6;
 }
 
 button,
@@ -102,4 +128,11 @@ input[type="checkbox"] {
 #item-list input[type="checkbox"]:focus-visible {
 	outline: 2px solid #444;
 	outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+	main {
+		grid-template-columns: 1fr;
+		gap: 12px;
+	}
 }
