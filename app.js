@@ -16,15 +16,17 @@ function updateTaskAppearance(task) {
 function updateCounts() {
 	const remaining = tasks.filter((task) => !task.checkbox.checked);
 	const checkedCount = tasks.length - remaining.length;
-	cartCount.textContent = `カゴに${checkedCount}/${tasks.length}品`;
-	remainingCount.textContent = `あと${remaining.length}品`;
-	remainingList.replaceChildren(
-		...remaining.map((task) => {
-			const entry = document.createElement("li");
-			entry.textContent = task.label.textContent;
-			return entry;
-		}),
-	);
+	if (cartCount) cartCount.textContent = `カゴに${checkedCount}/${tasks.length}品`;
+	if (remainingCount) remainingCount.textContent = `あと${remaining.length}品`;
+	if (remainingList) {
+		remainingList.replaceChildren(
+			...remaining.map((task) => {
+				const entry = document.createElement("li");
+				entry.textContent = task.label.textContent;
+				return entry;
+			}),
+		);
+	}
 }
 
 function registerTask(checkbox, label) {
@@ -67,14 +69,16 @@ function addItem(name, targetList) {
 	updateCounts();
 }
 
-addButton.addEventListener("click", () => {
-	const name = itemInput.value.trim();
-	if (!name) return;
+if (addButton && itemInput) {
+	addButton.addEventListener("click", () => {
+		const name = itemInput.value.trim();
+		if (!name) return;
 
-	addItem(name);
-	itemInput.value = "";
-	itemInput.focus();
-});
+		addItem(name);
+		itemInput.value = "";
+		itemInput.focus();
+	});
+}
 
 document.querySelectorAll("#favorite-list button").forEach((button) => {
 	button.addEventListener("click", () => addItem(button.textContent.trim()));
