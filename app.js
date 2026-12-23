@@ -42,8 +42,8 @@ itemList.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
 	if (label) registerTask(checkbox, label);
 });
 
-function addItem(name) {
-	if (!addedItemsList) {
+function addItem(name, targetList) {
+	if (!targetList && !addedItemsList) {
 		const section = document.createElement("section");
 		const heading = document.createElement("h3");
 		heading.textContent = "追加商品";
@@ -62,7 +62,7 @@ function addItem(name) {
 
 	const row = document.createElement("li");
 	row.append(checkbox, label);
-	addedItemsList.append(row);
+	(targetList || addedItemsList).append(row);
 	registerTask(checkbox, label);
 	updateCounts();
 }
@@ -78,6 +78,24 @@ addButton.addEventListener("click", () => {
 
 document.querySelectorAll("#favorite-list button").forEach((button) => {
 	button.addEventListener("click", () => addItem(button.textContent.trim()));
+});
+
+[
+	["seasoning-input", "seasoning-add-button", "seasoning-list"],
+	["vegetable-input", "vegetable-add-button", "vegetable-list"],
+	["daily-input", "daily-add-button", "daily-list"],
+].forEach(([inputId, buttonId, listId]) => {
+	const input = document.getElementById(inputId);
+	const button = document.getElementById(buttonId);
+	const list = document.getElementById(listId);
+	button.addEventListener("click", () => {
+		const name = input.value.trim();
+		if (!name) return;
+
+		addItem(name, list);
+		input.value = "";
+		input.focus();
+	});
 });
 
 updateCounts();
